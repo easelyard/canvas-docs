@@ -45,9 +45,13 @@ const { uiLocaleCode, homePath, switchToUiLocale } = useDocsLocale()
         class="lg:hidden"
       />
 
-      <ULocaleSelect
+      <USelectMenu
         :model-value="uiLocaleCode"
-        :locales="NUXT_UI_LOCALES"
+        :items="NUXT_UI_LOCALES"
+        value-key="code"
+        label-key="name"
+        :search-input="false"
+        icon="i-lucide-languages"
         variant="ghost"
         color="neutral"
         size="sm"
