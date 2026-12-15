@@ -7,6 +7,9 @@ description: Canvas shows every herdr window from your machines on one zoomable 
 ---
 orientation: horizontal
 ---
+#top
+:hero-background
+
 #title
 A zoomable browser workspace for [herdr]{.text-primary} windows.
 
@@ -36,10 +39,30 @@ Canvas brings every herdr window across your local and SSH-connected machines on
   :::
 
 #default
-  ```sh [Quick start]
+  :::prose-pre
+  ---
+  code: |
+    # Install and start the Canvas server
+    npm install --global @easelyard/canvas
+    canvas serve
+
+    # Inside any connected herdr pane
+    canvas open ./report.pdf
+    canvas open http://localhost:5173/
+  filename: terminal
+  icon: i-lucide-terminal
+  ---
+
+  ```sh
+  # Install and start the Canvas server
   npm install --global @easelyard/canvas
   canvas serve
+
+  # Inside any connected herdr pane
+  canvas open ./report.pdf
+  canvas open http://localhost:5173/
   ```
+  :::
 ::
 
 ::u-page-section

@@ -7,6 +7,9 @@ description: Canvas 将你所有机器上的 herdr 窗口汇聚到同一块可�
 ---
 orientation: horizontal
 ---
+#top
+:hero-background
+
 #title
 把所有 [herdr]{.text-primary} 窗口铺在一块可缩放画布上。
 
@@ -36,10 +39,30 @@ Canvas 将本地与 SSH 机器上的所有 herdr 窗口汇聚到同一块浏览�
   :::
 
 #default
-  ```sh [快速安装]
+  :::prose-pre
+  ---
+  code: |
+    # 安装并启动 Canvas 服务
+    npm install --global @easelyard/canvas
+    canvas serve
+
+    # 在任意已连接的 herdr 窗格内运行
+    canvas open ./report.pdf
+    canvas open http://localhost:5173/
+  filename: terminal
+  icon: i-lucide-terminal
+  ---
+
+  ```sh
+  # 安装并启动 Canvas 服务
   npm install --global @easelyard/canvas
   canvas serve
+
+  # 在任意已连接的 herdr 窗格内运行
+  canvas open ./report.pdf
+  canvas open http://localhost:5173/
   ```
+  :::
 ::
 
 ::u-page-section

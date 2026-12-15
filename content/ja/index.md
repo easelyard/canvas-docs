@@ -7,6 +7,9 @@ description: Canvas は各マシンの herdr ウィンドウを 1 つのズー�
 ---
 orientation: horizontal
 ---
+#top
+:hero-background
+
 #title
 すべての [herdr]{.text-primary} ウィンドウを 1 枚のズーム可能なキャンバスへ。
 
@@ -36,10 +39,30 @@ Canvas はローカルおよび SSH 接続されたマシンの herdr ウィン�
   :::
 
 #default
-  ```sh [クイックスタート]
+  :::prose-pre
+  ---
+  code: |
+    # Canvas サーバーをインストールして起動
+    npm install --global @easelyard/canvas
+    canvas serve
+
+    # 接続済みの herdr ペイン内で実行
+    canvas open ./report.pdf
+    canvas open http://localhost:5173/
+  filename: terminal
+  icon: i-lucide-terminal
+  ---
+
+  ```sh
+  # Canvas サーバーをインストールして起動
   npm install --global @easelyard/canvas
   canvas serve
+
+  # 接続済みの herdr ペイン内で実行
+  canvas open ./report.pdf
+  canvas open http://localhost:5173/
   ```
+  :::
 ::
 
 ::u-page-section
