@@ -7,8 +7,7 @@ defineProps<{
 
 useHead({
   htmlAttrs: {
-    lang: 'en',
-    class: 'dark'
+    lang: 'en'
   }
 })
 

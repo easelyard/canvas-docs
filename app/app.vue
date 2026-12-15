@@ -3,6 +3,8 @@ import type { ContentNavigationItem } from '@nuxt/content'
 
 const { seo } = useAppConfig()
 const { locale } = useDocsLocale()
+const colorMode = useColorMode()
+const themeColor = computed(() => (colorMode.value === 'dark' ? '#111317' : '#ffffff'))
 
 const { data: navEn } = await useAsyncData('navigation-en', () => queryCollectionNavigation('docs_en'))
 const { data: navZh } = await useAsyncData('navigation-zh', () => queryCollectionNavigation('docs_zh'))
@@ -33,14 +35,13 @@ const files = computed(() => (locale.value === 'zh' ? filesZh.value : filesEn.va
 useHead({
   meta: [
     { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-    { name: 'theme-color', content: '#111317' }
+    { key: 'theme-color', name: 'theme-color', content: themeColor }
   ],
   link: [
     { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }
   ],
   htmlAttrs: {
-    lang: computed(() => (locale.value === 'zh' ? 'zh-CN' : 'en')),
-    class: 'dark'
+    lang: computed(() => (locale.value === 'zh' ? 'zh-CN' : 'en'))
   }
 })
 

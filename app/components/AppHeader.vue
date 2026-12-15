@@ -65,6 +65,8 @@ function rememberLocale() {
         @click="rememberLocale"
       />
 
+      <ColorModeMenu />
+
       <template v-if="header?.links">
         <UButton
           v-for="(link, index) of header.links"

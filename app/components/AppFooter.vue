@@ -13,11 +13,12 @@ const { footer } = useAppConfig()
           class="inline-flex items-center opacity-85 hover:opacity-100 transition-opacity"
           aria-label="Easelyard"
         >
-          <img
-            src="/brand/easelyard-lockup-white.svg"
+          <UColorModeImage
+            light="/brand/easelyard-lockup.svg"
+            dark="/brand/easelyard-lockup-white.svg"
             alt="Easelyard"
             class="h-4 w-auto"
-          >
+          />
         </a>
         <span class="text-dimmed">·</span>
         <span>{{ footer.credits }}</span>
