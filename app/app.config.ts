@@ -26,7 +26,7 @@ export default defineAppConfig({
     }]
   },
   footer: {
-    credits: 'Easelyard • Apache-2.0',
+    credits: 'Apache-2.0',
     links: [{
       'icon': 'i-lucide-globe',
       'to': 'https://easelyard.com',

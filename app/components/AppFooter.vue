@@ -17,7 +17,7 @@ const { footer } = useAppConfig()
             light="/brand/easelyard-lockup.svg"
             dark="/brand/easelyard-lockup-white.svg"
             alt="Easelyard"
-            class="h-4 w-auto"
+            class="h-7 w-auto"
           />
         </a>
         <span class="text-dimmed">·</span>

@@ -24,9 +24,9 @@ const { uiLocaleCode, homePath, switchToUiLocale } = useDocsLocale()
         class="flex items-center gap-2.5 focus-visible:outline-2 outline-primary/40 rounded-md px-1 py-0.5 -ms-1"
       >
         <img
-          src="/brand/canvas-icon.svg"
+          src="/brand/canvas-on-easel.svg"
           alt="Canvas"
-          class="size-6 shrink-0"
+          class="size-7 shrink-0"
         >
         <span class="font-semibold tracking-tight text-highlighted">Canvas</span>
       </NuxtLink>
