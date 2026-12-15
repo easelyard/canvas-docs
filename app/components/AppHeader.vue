@@ -1,19 +1,10 @@
 <script setup lang="ts">
 import type { ContentNavigationItem } from '@nuxt/content'
+import { NUXT_UI_LOCALES } from '~/composables/useDocsLocale'
 
 const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')
 const { header } = useAppConfig()
-const { locale, otherLocale, switchLocalePath, homePath } = useDocsLocale()
-
-function rememberLocale() {
-  if (import.meta.client) {
-    try {
-      localStorage.setItem('canvas-docs-locale', otherLocale.value)
-    } catch {
-      // ignore storage errors
-    }
-  }
-}
+const { uiLocaleCode, homePath, switchToUiLocale } = useDocsLocale()
 </script>
 
 <template>
@@ -54,18 +45,20 @@ function rememberLocale() {
         class="lg:hidden"
       />
 
-      <UButton
-        :to="switchLocalePath"
-        color="neutral"
+      <ULocaleSelect
+        :model-value="uiLocaleCode"
+        :locales="NUXT_UI_LOCALES"
         variant="ghost"
+        color="neutral"
         size="sm"
-        icon="i-lucide-languages"
-        :label="locale === 'zh' ? 'EN' : '中文'"
-        :aria-label="locale === 'zh' ? 'Switch to English' : '切换到中文'"
-        @click="rememberLocale"
+        @update:model-value="switchToUiLocale"
       />
 
-      <ColorModeMenu />
+      <UColorModeSelect
+        variant="ghost"
+        color="neutral"
+        size="sm"
+      />
 
       <template v-if="header?.links">
         <UButton

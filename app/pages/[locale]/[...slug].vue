@@ -2,6 +2,7 @@
 import type { ContentNavigationItem } from '@nuxt/content'
 import { findPageHeadline } from '@nuxt/content/utils'
 import { withoutTrailingSlash } from 'ufo'
+import { isDocsLocale } from '~/composables/useDocsLocale'
 
 definePageMeta({
   layout: 'docs'
@@ -18,7 +19,7 @@ if (!isDocsLocale(localeParam.value)) {
 }
 
 const locale = localeParam.value
-const collection = locale === 'zh' ? 'docs_zh' : 'docs_en'
+const collection = locale === 'zh' ? 'docs_zh' : locale === 'ja' ? 'docs_ja' : 'docs_en'
 
 const { data: page } = await useAsyncData(routePath.value, () =>
   queryCollection(collection).path(routePath.value).first()
@@ -46,15 +47,23 @@ useSeoMeta({
 
 const headline = computed(() => findPageHeadline(navigation?.value, page.value?.path))
 
-const tocTitle = computed(() => (locale === 'zh' ? '本页目录' : 'On this page'))
-const linksTitle = computed(() => (locale === 'zh' ? '相关链接' : 'Links'))
+const tocTitle = computed(() => {
+  if (locale === 'zh') return '本页目录'
+  if (locale === 'ja') return 'このページの内容'
+  return 'On this page'
+})
+const linksTitle = computed(() => {
+  if (locale === 'zh') return '相关链接'
+  if (locale === 'ja') return 'リンク'
+  return 'Links'
+})
 
 const links = computed(() => {
   const items = []
   if (toc?.bottom?.edit && page.value) {
     items.push({
       icon: 'i-lucide-external-link',
-      label: locale === 'zh' ? '编辑此页' : 'Edit this page',
+      label: locale === 'zh' ? '编辑此页' : locale === 'ja' ? 'このページを編集' : 'Edit this page',
       to: `${toc.bottom.edit}/${page.value.stem}.${page.value.extension}`,
       target: '_blank'
     })

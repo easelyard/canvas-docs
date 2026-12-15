@@ -2,17 +2,21 @@
 import type { ContentNavigationItem } from '@nuxt/content'
 
 const { seo } = useAppConfig()
-const { locale } = useDocsLocale()
+const { locale, nuxtUiLocale, htmlLang } = useDocsLocale()
 const colorMode = useColorMode()
 const themeColor = computed(() => (colorMode.value === 'dark' ? '#111317' : '#ffffff'))
 
 const { data: navEn } = await useAsyncData('navigation-en', () => queryCollectionNavigation('docs_en'))
 const { data: navZh } = await useAsyncData('navigation-zh', () => queryCollectionNavigation('docs_zh'))
+const { data: navJa } = await useAsyncData('navigation-ja', () => queryCollectionNavigation('docs_ja'))
 
 const { data: filesEn } = useLazyAsyncData('search-en', () => queryCollectionSearchSections('docs_en'), {
   server: false
 })
 const { data: filesZh } = useLazyAsyncData('search-zh', () => queryCollectionSearchSections('docs_zh'), {
+  server: false
+})
+const { data: filesJa } = useLazyAsyncData('search-ja', () => queryCollectionSearchSections('docs_ja'), {
   server: false
 })
 
@@ -25,12 +29,16 @@ function unwrapLocaleRoot(items: ContentNavigationItem[] | null | undefined, loc
 }
 
 const navigation = computed<ContentNavigationItem[]>(() => {
-  return locale.value === 'zh'
-    ? unwrapLocaleRoot(navZh.value, 'zh')
-    : unwrapLocaleRoot(navEn.value, 'en')
+  if (locale.value === 'zh') return unwrapLocaleRoot(navZh.value, 'zh')
+  if (locale.value === 'ja') return unwrapLocaleRoot(navJa.value, 'ja')
+  return unwrapLocaleRoot(navEn.value, 'en')
 })
 
-const files = computed(() => (locale.value === 'zh' ? filesZh.value : filesEn.value))
+const files = computed(() => {
+  if (locale.value === 'zh') return filesZh.value
+  if (locale.value === 'ja') return filesJa.value
+  return filesEn.value
+})
 
 useHead({
   meta: [
@@ -41,7 +49,7 @@ useHead({
     { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }
   ],
   htmlAttrs: {
-    lang: computed(() => (locale.value === 'zh' ? 'zh-CN' : 'en'))
+    lang: htmlLang
   }
 })
 
@@ -55,7 +63,7 @@ provide('navigation', navigation)
 </script>
 
 <template>
-  <UApp>
+  <UApp :locale="nuxtUiLocale">
     <NuxtLoadingIndicator />
 
     <AppHeader />

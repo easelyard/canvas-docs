@@ -51,7 +51,8 @@ export default defineNuxtConfig({
       routes: [
         '/',
         '/en',
-        '/zh'
+        '/zh',
+        '/ja'
       ],
       crawlLinks: true
     }

@@ -19,6 +19,10 @@ export default defineContentConfig({
       type: 'page',
       source: 'zh/index.md'
     }),
+    landing_ja: defineCollection({
+      type: 'page',
+      source: 'ja/index.md'
+    }),
     docs_en: defineCollection({
       type: 'page',
       source: {
@@ -32,6 +36,14 @@ export default defineContentConfig({
       source: {
         include: 'zh/**',
         exclude: ['zh/index.md']
+      },
+      schema: docSchema
+    }),
+    docs_ja: defineCollection({
+      type: 'page',
+      source: {
+        include: 'ja/**',
+        exclude: ['ja/index.md']
       },
       schema: docSchema
     })

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { isDocsLocale } from '~/composables/useDocsLocale'
+
 const route = useRoute()
 const localeParam = computed(() => String(route.params.locale || ''))
 
@@ -7,7 +9,7 @@ if (!isDocsLocale(localeParam.value)) {
 }
 
 const locale = localeParam.value
-const collection = locale === 'zh' ? 'landing_zh' : 'landing_en'
+const collection = locale === 'zh' ? 'landing_zh' : locale === 'ja' ? 'landing_ja' : 'landing_en'
 
 const { data: page } = await useAsyncData(`landing-${locale}`, () =>
   queryCollection(collection).first()

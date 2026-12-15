@@ -11,17 +11,21 @@ useHead({
 
 onMounted(() => {
   let target = '/en'
+  const detectFromBrowser = () => {
+    const lang = navigator.language?.toLowerCase() || ''
+    if (lang.startsWith('zh')) return '/zh'
+    if (lang.startsWith('ja')) return '/ja'
+    return '/en'
+  }
   try {
     const saved = localStorage.getItem('canvas-docs-locale')
-    if (saved === 'zh' || saved === 'en') {
+    if (saved === 'zh' || saved === 'en' || saved === 'ja') {
       target = `/${saved}`
-    } else if (navigator.language?.toLowerCase().startsWith('zh')) {
-      target = '/zh'
+    } else {
+      target = detectFromBrowser()
     }
   } catch {
-    if (navigator.language?.toLowerCase().startsWith('zh')) {
-      target = '/zh'
-    }
+    target = detectFromBrowser()
   }
   navigateTo(target, { replace: true })
 })
@@ -39,9 +43,9 @@ onMounted(() => {
         Canvas Documentation
       </h1>
       <p class="text-sm text-muted">
-        Choose your language / 选择语言
+        Choose your language / 选择语言 / 言語を選択
       </p>
-      <div class="flex items-center justify-center gap-3">
+      <div class="flex flex-wrap items-center justify-center gap-3">
         <UButton
           to="/en"
           size="lg"
@@ -53,6 +57,13 @@ onMounted(() => {
           color="neutral"
           variant="outline"
           label="简体中文"
+        />
+        <UButton
+          to="/ja"
+          size="lg"
+          color="neutral"
+          variant="outline"
+          label="日本語"
         />
       </div>
     </div>
