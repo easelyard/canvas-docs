@@ -1,0 +1,35 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+@source "../../../content/**/*";
+
+@theme static {
+  --container-8xl: 90rem;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Easelyard / Canvas warm peach-amber scale */
+  --color-amber-50: #fffbf5;
+  --color-amber-100: #fef0dc;
+  --color-amber-200: #fcdfb7;
+  --color-amber-300: #f8c688;
+  --color-amber-400: #edac79;
+  --color-amber-500: #ff9f4d;
+  --color-amber-600: #e2672f;
+  --color-amber-700: #c9532b;
+  --color-amber-800: #8c3a1d;
+  --color-amber-900: #5c2512;
+  --color-amber-950: #331308;
+}
+
+:root {
+  --ui-container: var(--container-8xl);
+}
+
+.dark {
+  --ui-bg: #111317;
+  --ui-bg-muted: #17191d;
+  --ui-bg-elevated: #1b1e24;
+  --ui-bg-accented: #242830;
+  --ui-border: #252932;
+}
