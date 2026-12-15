@@ -35,7 +35,7 @@ onMounted(() => {
   <UContainer class="py-24 text-center">
     <div class="mx-auto max-w-md space-y-6">
       <img
-        src="/brand/canvas-on-easel.svg"
+        src="/brand/canvas-icon.svg"
         alt="Canvas"
         class="mx-auto size-16"
       >
