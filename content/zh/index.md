@@ -1,6 +1,6 @@
 ---
 title: Canvas — 面向 herdr 窗口的浏览器工作台
-description: Canvas 将你所有机器上的 herdr 窗口汇聚到同一块可缩放画布上。在总览中纵览全局，或在自定义画布上自由排布终端、笔记与文件。
+description: Canvas 将你所有机器上的 herdr 窗口汇聚到同一块可缩放画布上。在总览中纵览全局，或在自定义画布上自由排布终端、便签与文件。
 ---
 
 ::u-page-hero
@@ -14,7 +14,7 @@ orientation: horizontal
 把所有 [herdr]{.text-primary} 窗口铺在一块可缩放画布上。
 
 #description
-Canvas 将本地与 SSH 机器上的所有 herdr 窗口汇聚到同一块浏览器画布。既可在总览中按连接与 Space 快速巡检，也能在自定义画布上自由组合终端、笔记与资产文件。
+通过本机、SSH 或 Canvas Connect 接入多台机器的 herdr 终端。把终端、便签和文件放在同一块画布上，换台设备也能回到刚才的位置。
 
 #links
   :::u-button
@@ -81,7 +81,7 @@ Canvas 直接与 herdr 和 herdr-core 协议通信。面板、布局与进程始
   总览与状态筛选
 
   #description
-  按连接与 Space 自动分组展示全部窗口，支持 Agent 状态筛选、小地图导航与逐窗口翻页模式。
+  按运行时查看终端，按 Agent 状态筛选。用小地图跳转到目标终端，或逐个翻页查看。
   :::
 
   :::u-page-feature
@@ -92,7 +92,7 @@ Canvas 直接与 herdr 和 herdr-core 协议通信。面板、布局与进程始
   跨端同步自定义画布
 
   #description
-  在自定义画布上自由排布终端引用、共享纯文本笔记与版本化资产文件，多浏览器实时同步。
+  在终端旁放一份任务清单，让多块画布共用同一份带版本记录的文件。修改会同步到其他设备。
   :::
 
   :::u-page-feature
@@ -153,7 +153,7 @@ Canvas 直接与 herdr 和 herdr-core 协议通信。面板、布局与进程始
       variant: subtle
       icon: i-simple-icons-npm
   title: 准备好把你的终端搬上画布了吗？
-  description: 在任意 Node.js 24+ 的 POSIX 主机上安装 @easelyard/canvas，几分钟内即可接入现有的 herdr 会话。
+  description: 在装有 Node.js 26.15.1 或更高版本的 POSIX 主机上安装 @easelyard/canvas，几分钟内即可接入现有的 herdr 会话。
   ---
   :::
 ::

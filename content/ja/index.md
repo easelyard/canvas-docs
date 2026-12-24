@@ -14,7 +14,7 @@ orientation: horizontal
 すべての [herdr]{.text-primary} ウィンドウを 1 枚のズーム可能なキャンバスへ。
 
 #description
-Canvas はローカルおよび SSH 接続されたマシンの herdr ウィンドウを 1 つのブラウザワークスペースにまとめます。概要で接続・Space ごとに巡回したり、カスタムキャンバス上にターミナル・メモ・アセットを同期配置できます。
+ローカル、SSH、Canvas Connect で各マシンの herdr ターミナルに接続。メモやファイルと一緒に配置し、別のデバイスでも同じ画面から作業を続けられます。
 
 #links
   :::u-button
@@ -81,7 +81,7 @@ Canvas は herdr と herdr-core のプロトコルを直接話します。ペイ
   概要とステータスフィルタ
 
   #description
-  接続と Space ごとに全ウィンドウを一覧表示。エージェント状態フィルタ、ミニマップ、1 ウィンドウずつのページングに対応します。
+  ランタイムごとにターミナルを一覧表示し、エージェントの状態で絞り込めます。ミニマップで移動したり、1 件ずつページをめくったりできます。
   :::
 
   :::u-page-feature
@@ -92,7 +92,7 @@ Canvas は herdr と herdr-core のプロトコルを直接話します。ペイ
   同期カスタムキャンバス
 
   #description
-  ターミナル参照、共有プレーンテキストメモ、バージョン付きアセットを複数ブラウザ・デバイス間で同期配置できます。
+  ターミナルの横にチェックリストを置き、履歴のあるファイルを複数のキャンバスで共有できます。変更は他のデバイスにも反映されます。
   :::
 
   :::u-page-feature
@@ -153,7 +153,7 @@ Canvas は herdr と herdr-core のプロトコルを直接話します。ペイ
       variant: subtle
       icon: i-simple-icons-npm
   title: ターミナルをキャンバスに広げてみませんか？
-  description: Node.js 24+ の POSIX ホストに @easelyard/canvas をインストールし、数分で herdr セッションを接続できます。
+  description: Node.js 26.15.1 以上を備えた POSIX ホストに @easelyard/canvas をインストールし、数分で herdr セッションを接続できます。
   ---
   :::
 ::

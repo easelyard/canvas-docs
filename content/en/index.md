@@ -14,7 +14,7 @@ orientation: horizontal
 A zoomable browser workspace for [herdr]{.text-primary} windows.
 
 #description
-Canvas brings every herdr window across your local and SSH-connected machines onto one surface. Inspect everything in Overview, or arrange terminals, notes, and assets on synchronized custom canvases.
+Connect herdr terminals on this machine, over SSH or through Canvas Connect. Arrange them alongside notes and files, then pick up the same view on another device.
 
 #links
   :::u-button
@@ -81,7 +81,7 @@ Canvas speaks the herdr and herdr-core protocols directly. Herdr continues to ow
   Overview & status filters
 
   #description
-  See every window grouped by connection and Space, with agent-status filters, a minimap, and one-window-at-a-time paging.
+  Find a terminal by runtime or agent status. Use the minimap to jump to it, or page through one terminal at a time.
   :::
 
   :::u-page-feature
@@ -92,7 +92,7 @@ Canvas speaks the herdr and herdr-core protocols directly. Herdr continues to ow
   Synchronized custom canvases
 
   #description
-  Arrange terminal references, shared plaintext notes, and Assets freely across browsers and devices.
+  Keep a checklist next to a terminal and share a versioned file across canvases. Changes follow you across devices.
   :::
 
   :::u-page-feature
@@ -153,7 +153,7 @@ Canvas speaks the herdr and herdr-core protocols directly. Herdr continues to ow
       variant: subtle
       icon: i-simple-icons-npm
   title: Ready to put your terminals on a canvas?
-  description: Install @easelyard/canvas on any Node.js 24+ POSIX host and connect your herdr sessions in minutes.
+  description: Install @easelyard/canvas on a POSIX host with Node.js 26.15.1 or newer and connect your herdr sessions in minutes.
   ---
   :::
 ::
