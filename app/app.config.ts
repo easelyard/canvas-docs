@@ -4,6 +4,16 @@ export default defineAppConfig({
       primary: 'amber',
       neutral: 'zinc'
     },
+    alert: {
+      slots: {
+        root: 'canvas-alert my-5',
+        icon: 'shrink-0 size-5 mt-0.5',
+        wrapper: 'gap-1.5'
+      },
+      defaultVariants: {
+        variant: 'subtle'
+      }
+    },
     footer: {
       slots: {
         root: 'border-t border-default',

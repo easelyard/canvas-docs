@@ -33,3 +33,68 @@
   --ui-bg-accented: #242830;
   --ui-border: #252932;
 }
+
+/* Marker utility for scoping prose alert overrides without affecting other UPage components */
+@utility canvas-alert {
+  --canvas-alert: 1;
+}
+
+/* Remove prose margins injected by MDC slot paragraphs inside UAlert */
+.canvas-alert > [data-slot="wrapper"] > [data-slot="title"] > p,
+.canvas-alert > [data-slot="wrapper"] > [data-slot="description"] > p {
+  margin-block: 0;
+  color: inherit;
+  line-height: 1.6;
+}
+
+.canvas-alert > [data-slot="wrapper"] > [data-slot="description"] > p + p {
+  margin-top: 0.5rem;
+}
+
+.canvas-alert > [data-slot="wrapper"] > [data-slot="description"] > ul,
+.canvas-alert > [data-slot="wrapper"] > [data-slot="description"] > ol {
+  margin-block: 0.375rem 0;
+  color: inherit;
+}
+
+.canvas-alert > [data-slot="wrapper"] > [data-slot="title"] code,
+.canvas-alert > [data-slot="wrapper"] > [data-slot="description"] code {
+  color: inherit;
+  padding-block: 0.0625rem;
+  background-color: color-mix(in oklab, currentColor 8%, transparent);
+  border-color: color-mix(in oklab, currentColor 18%, transparent);
+}
+
+/* Ensure crisp light-mode contrast for subtle warning/info/error alerts */
+html:not(.dark) .canvas-alert.text-warning {
+  color: var(--color-yellow-800);
+}
+
+html:not(.dark) .canvas-alert.text-info {
+  color: var(--color-blue-800);
+}
+
+html:not(.dark) .canvas-alert.text-error {
+  color: var(--color-red-800);
+}
+
+/* Keep compact table row labels from wrapping a single orphan character */
+td:first-child {
+  min-width: 8rem;
+}
+
+/* Clean compact bullet lists inside Markdown comparison tables */
+td > ul {
+  margin: 0;
+  padding-left: 1.15rem;
+  list-style-type: disc;
+}
+
+td > ul > li {
+  margin-block: 0.15rem;
+  padding-left: 0;
+}
+
+td > ul > li::marker {
+  color: var(--ui-text-dimmed);
+}

@@ -1,6 +1,6 @@
 ---
-title: Canvas — A browser workspace for herdr windows
-description: Canvas shows every herdr window from your machines on one zoomable surface. Browse them in the overview, or arrange terminals, notes and files on your own canvases.
+title: Canvas — A browser workspace for herdr terminals
+description: Canvas brings herdr and herdr-core terminals from all your machines onto one zoomable canvas, uniting Overview, Working set, Notes, versioned Assets, preview and capture, and controlled automation.
 ---
 
 ::u-page-hero
@@ -11,10 +11,10 @@ orientation: horizontal
 :hero-background
 
 #title
-A zoomable browser workspace for [herdr]{.text-primary} windows.
+[One task,]{.whitespace-nowrap} [one canvas.]{.whitespace-nowrap}
 
 #description
-Connect herdr terminals on this machine, over SSH or through Canvas Connect. Arrange them alongside notes and files, then pick up the same view on another device.
+Canvas connects herdr and herdr-core sessions across multiple machines over the server host, Remote SSH, or Canvas Connect. Arrange terminals, Notes, and versioned Assets on a single canvas and pick up where you left off on desktop or mobile.
 
 #links
   :::u-button
@@ -28,115 +28,148 @@ Connect herdr terminals on this machine, over SSH or through Canvas Connect. Arr
 
   :::u-button
   ---
-  icon: i-simple-icons-github
+  icon: i-lucide-terminal
   color: neutral
   variant: outline
   size: xl
-  to: https://github.com/easelyard/canvas
-  target: _blank
+  to: /en/reference/cli
   ---
-  View on GitHub
+  CLI reference
   :::
 
 #default
   :::prose-pre
   ---
   code: |
-    # Install and start the Canvas server
+    # Requires Node.js 26.15.1 or newer
     npm install --global @easelyard/canvas
     canvas serve
 
-    # Inside any connected herdr pane
+    # Run inside any connected terminal pane
     canvas open ./report.pdf
     canvas open http://localhost:5173/
+    canvas preview ./dist
+    canvas doctor
   filename: terminal
   icon: i-lucide-terminal
   ---
 
   ```sh
-  # Install and start the Canvas server
+  # Requires Node.js 26.15.1 or newer
   npm install --global @easelyard/canvas
   canvas serve
 
-  # Inside any connected herdr pane
+  # Run inside any connected terminal pane
   canvas open ./report.pdf
   canvas open http://localhost:5173/
+  canvas preview ./dist
+  canvas doctor
   ```
   :::
 ::
 
 ::u-page-section
 #title
-Built around native herdr protocols
+Canvas core capabilities
 
 #description
-Canvas speaks the herdr and herdr-core protocols directly. Herdr continues to own panes, layouts, and processes while browsers mirror the screen as cells.
+Built natively on the herdr and herdr-core protocols. Panes, layouts, and processes stay managed by the runtime while the browser mirrors the screen cell by cell.
 
 #features
   :::u-page-feature
   ---
-  icon: i-lucide-layout-grid
+  icon: i-lucide-plug
+  to: /en/connections/architecture
   ---
   #title
-  Overview & status filters
+  Unified connection architecture
 
   #description
-  Find a terminal by runtime or agent status. Use the minimap to jump to it, or page through one terminal at a time.
+  Connect multiple machines via Server host, Remote SSH, or Canvas Connect. Connections are scoped by machine and OS user, and the CLI automatically follows the server version.
   :::
 
   :::u-page-feature
   ---
-  icon: i-lucide-layers
+  icon: i-lucide-layout-grid
+  to: /en/workspace/canvases
   ---
   #title
-  Synchronized custom canvases
+  Canvases, Overview, and Working set
 
   #description
-  Keep a checklist next to a terminal and share a versioned file across canvases. Changes follow you across devices.
+  Filter and step through terminals in Overview by connection, runtime, and Agent status; cycle recent terminals in Working set; and arrange cards freely on synced custom canvases.
   :::
 
   :::u-page-feature
   ---
   icon: i-lucide-terminal
+  to: /en/workspace/terminals
   ---
   #title
-  Native mirrored terminals
+  Native cell-mirrored terminals
 
   #description
-  Server-rendered cell mirrors with mouse tracking, clipboard forwarding, bracketed paste, pane actions, and inline Kitty images.
+  Supports Kitty inline graphics, mouse passthrough, and pane menus, plus paste/drag uploads to `~/.local/share/canvas/inbox`, a shared Composer draft box, screen content scanning, and picture-in-picture.
   :::
 
   :::u-page-feature
   ---
-  icon: i-lucide-folder-open
+  icon: i-lucide-eye
+  to: /en/preview
   ---
   #title
-  Files, previews & links
+  Open, preview, and capture
 
   #description
-  Run `canvas open` inside any connected pane to preview files, open folders in VS Code Remote SSH, or forward loopback URLs.
+  Use `canvas open` to preview files, open directories in VS Code Remote SSH, or forward loopback URLs; plus static site previews and `canvas capture` app capture.
   :::
 
   :::u-page-feature
   ---
-  icon: i-lucide-upload
+  icon: i-lucide-layers
+  to: /en/workspace/assets
   ---
   #title
-  Drag & paste uploads
+  Notes and versioned Assets
 
   #description
-  Paste screenshots or drop files directly into a terminal to upload them to `~/.local/share/canvas/inbox` and insert quoted paths.
+  Notes sync plain text, checklists, and inline attachments across devices. Assets store multi-file directories with SHA-256 content addressing, version history, and unread state.
+  :::
+
+  :::u-page-feature
+  ---
+  icon: i-lucide-bot
+  to: /en/automation
+  ---
+  #title
+  Controlled automation
+
+  #description
+  Coordinate terminals, canvases, Notes, and Assets through dedicated automation sessions and four presets — View, Assist, Auto, and Unsafe — backed by browser approval prompts, Human only lockouts, and undo.
   :::
 
   :::u-page-feature
   ---
   icon: i-lucide-smartphone
+  to: /en/workspace/mobile-and-devices
   ---
   #title
-  Mobile & PWA ready
+  Mobile, devices, and live recording
 
   #description
-  Installable Progressive Web App with touch previews, fullscreen terminals, an auxiliary keyboard, and bilingual UI.
+  Install as a PWA with helper keys, Agent notifications, cross-device views and activity history, terminal recordings, Dashcam, and asciinema live streaming.
+  :::
+
+  :::u-page-feature
+  ---
+  icon: i-lucide-shield
+  to: /en/deployment/configuration
+  ---
+  #title
+  Flexible deployment and configuration
+
+  #description
+  Configure bind addresses, allowed origins, and transports with environment variables. Supports TLS reverse proxies, split frontend/backend hosting, access tokens, and consistent backups.
   :::
 ::
 
@@ -144,16 +177,24 @@ Canvas speaks the herdr and herdr-core protocols directly. Herdr continues to ow
   :::u-page-c-t-a
   ---
   links:
-    - label: Read the documentation
+    - label: Read getting started
       to: /en/getting-started
       trailingIcon: i-lucide-arrow-right
-    - label: "@easelyard/canvas on npm"
-      to: https://www.npmjs.com/package/@easelyard/canvas
-      target: _blank
+    - label: Connection architecture
+      to: /en/connections/architecture
       variant: subtle
-      icon: i-simple-icons-npm
-  title: Ready to put your terminals on a canvas?
-  description: Install @easelyard/canvas on a POSIX host with Node.js 26.15.1 or newer and connect your herdr sessions in minutes.
+      icon: i-lucide-plug
+    - label: Deployment configuration
+      to: /en/deployment/configuration
+      variant: subtle
+      icon: i-lucide-settings
+    - label: GitHub repository
+      to: https://github.com/easelyard/canvas
+      target: _blank
+      variant: ghost
+      icon: i-simple-icons-github
+  title: Ready to try Canvas?
+  description: Install @easelyard/canvas on a machine running Node.js 26.15.1 or newer and connect your existing herdr and herdr-core sessions in minutes.
   ---
   :::
 ::
