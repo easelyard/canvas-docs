@@ -9,7 +9,7 @@ const { uiLocaleCode, homePath, switchToUiLocale } = useDocsLocale()
 
 <template>
   <UHeader
-    :ui="{ center: 'flex-1' }"
+    :ui="{ left: 'shrink-0', center: 'flex-1' }"
     :to="homePath"
   >
     <UContentSearchButton
@@ -21,7 +21,7 @@ const { uiLocaleCode, homePath, switchToUiLocale } = useDocsLocale()
     <template #left>
       <NuxtLink
         :to="homePath"
-        class="flex items-center gap-2.5 focus-visible:outline-2 outline-primary/40 rounded-md px-1 py-0.5 -ms-1"
+        class="flex items-center gap-2.5 shrink-0 whitespace-nowrap focus-visible:outline-2 outline-primary/40 rounded-md px-1 py-0.5 -ms-1"
       >
         <img
           src="/brand/canvas-icon.svg"
@@ -45,32 +45,34 @@ const { uiLocaleCode, homePath, switchToUiLocale } = useDocsLocale()
         class="lg:hidden"
       />
 
-      <USelectMenu
-        :model-value="uiLocaleCode"
-        :items="NUXT_UI_LOCALES"
-        value-key="code"
-        label-key="name"
-        :search-input="false"
-        icon="i-lucide-languages"
-        variant="ghost"
-        color="neutral"
-        size="sm"
-        @update:model-value="switchToUiLocale"
-      />
-
-      <UColorModeSelect
-        variant="ghost"
-        color="neutral"
-        size="sm"
-      />
-
-      <template v-if="header?.links">
-        <UButton
-          v-for="(link, index) of header.links"
-          :key="index"
-          v-bind="{ color: 'neutral', variant: 'ghost', ...link }"
+      <div class="hidden md:flex items-center gap-1.5">
+        <USelectMenu
+          :model-value="uiLocaleCode"
+          :items="NUXT_UI_LOCALES"
+          value-key="code"
+          label-key="name"
+          :search-input="false"
+          icon="i-lucide-languages"
+          variant="ghost"
+          color="neutral"
+          size="sm"
+          @update:model-value="switchToUiLocale"
         />
-      </template>
+
+        <UColorModeSelect
+          variant="ghost"
+          color="neutral"
+          size="sm"
+        />
+
+        <template v-if="header?.links">
+          <UButton
+            v-for="(link, index) of header.links"
+            :key="index"
+            v-bind="{ color: 'neutral', variant: 'ghost', ...link }"
+          />
+        </template>
+      </div>
     </template>
 
     <template #body>
@@ -78,6 +80,43 @@ const { uiLocaleCode, homePath, switchToUiLocale } = useDocsLocale()
         highlight
         :navigation="navigation"
       />
+
+      <div class="md:hidden">
+        <USeparator class="my-4" />
+
+        <div class="grid grid-cols-2 gap-2">
+          <USelectMenu
+            :model-value="uiLocaleCode"
+            :items="NUXT_UI_LOCALES"
+            value-key="code"
+            label-key="name"
+            :search-input="false"
+            icon="i-lucide-languages"
+            variant="outline"
+            color="neutral"
+            size="sm"
+            class="w-full"
+            @update:model-value="switchToUiLocale"
+          />
+
+          <UColorModeSelect
+            variant="outline"
+            color="neutral"
+            size="sm"
+            class="w-full"
+          />
+        </div>
+
+        <template v-if="header?.links">
+          <UButton
+            v-for="(link, index) of header.links"
+            :key="index"
+            v-bind="{ color: 'neutral', variant: 'ghost', size: 'sm', label: 'GitHub', ...link }"
+            block
+            class="mt-2"
+          />
+        </template>
+      </div>
     </template>
   </UHeader>
 </template>
